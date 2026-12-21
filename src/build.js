@@ -476,7 +476,7 @@ page({
   path: "/fleet/",
   title: "Limo & Party Bus Fleet in Columbus, OH | A Team Limo",
   description:
-    "Browse A Team Limo's Columbus fleet: stretch limousines, SUV limos, party buses, executive black SUVs, sedans and Sprinter vans. Clean, modern and fully insured.",
+    "See the A Team Limo fleet in Columbus: Yukon Denali, Escalade, Suburban, Yukon XL, 13-seat Sprinter, sedans, stretch limos and party buses. Fully insured.",
   crumbs: [["Fleet", "/fleet/"]],
   body: `
 <section class="page-hero"><div class="container"><h1>Our Columbus Limo Fleet</h1><p class="lead">Spotless, modern vehicles for every group size, from a quiet sedan for one to a party bus for the whole crew.</p></div></section>

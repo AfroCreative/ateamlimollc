@@ -66,6 +66,7 @@ h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem)}
 .picks button{font-family:inherit;font-weight:600;font-size:1.0625rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;padding:14px 0 9px;color:var(--ink);cursor:pointer;min-height:48px}
 .picks button[aria-pressed=true]{border-color:var(--red)}
 .picks button.no{color:#66718390;color:#667183;font-weight:400;text-decoration:line-through}
+.more{padding:16px 0 18px;color:var(--soft)}.more a{color:var(--ink);font-weight:600;text-underline-offset:4px}
 .stage{position:relative;background:linear-gradient(#e7edf3,#cfd9e3);height:clamp(270px,40vw,460px);overflow:hidden}
 .stage svg{width:100%;height:100%;display:block}
 .spec{display:grid;gap:18px 48px;padding-block:30px clamp(64px,8vw,104px)}
@@ -132,7 +133,7 @@ footer strong{color:#fff;font-size:1.3rem}
 .bar.on{transform:none;visibility:visible}
 @media(max-width:759px){.top nav a:not(.tel){display:none}.pitch .btn{flex:1 1 150px;padding-inline:14px}.hero .full{display:none}}
 @media(min-width:760px){
- .bar{display:none}footer{padding-bottom:56px}footer .wrap{grid-template-columns:2fr 1fr 1fr}
+ .bar{display:none}footer{padding-bottom:56px}footer .wrap{grid-template-columns:2fr 1fr 1fr 1fr}
  .pitch{padding-top:clamp(12px,3vh,48px);padding-bottom:300px}.step>span{min-width:0}
  .spec{grid-template-columns:1.35fr 1fr;align-items:center}
  .air ol{grid-template-columns:repeat(3,1fr);gap:40px}.air li{padding:58px 0 0}
@@ -173,6 +174,7 @@ footer strong{color:#fff;font-size:1.3rem}
     </div>
     <div class="picks" id="picks" role="group" aria-label="Vehicles"></div>
   </div>
+  <div class="wrap"><p class="more">Want a sedan, stretch limo or party bus? <a href="/fleet/">See the full fleet</a>.</p></div>
   <div class="stage"><svg id="fleetScene" role="img" aria-label="Side view of the chosen vehicle with your group on board"></svg></div>
   <div class="wrap spec">
     <div class="pics"><img id="vi" src="/images/fleet-denali.webp" alt="GMC Yukon Denali" width="1160" height="725"><div class="thumbs" id="thumbs" role="group" aria-label="Vehicle photos"></div></div>
@@ -248,6 +250,7 @@ footer strong{color:#fff;font-size:1.3rem}
 <footer><div class="wrap">
   <div><strong>A-Team Limo LLC</strong><br>947 E Johnstown Rd, Suite 140<br>Gahanna, OH 43230</div>
   <div><a href="tel:+16147219305">(614) 721-9305</a><br><a href="mailto:reservation@ateamlimollc.com">Email reservations</a><br>Open 24 hours</div>
+  <div><a href="/fleet/">Fleet</a><br><a href="/services/">Services</a><br><a href="/service-areas/">Areas we serve</a><br><a href="/faq/">FAQ</a></div>
   <div><a href="https://www.instagram.com/a_teamlimollc">Instagram</a><br><a href="https://www.facebook.com/ATeamLimo">Facebook</a><br><a href="https://www.linkedin.com/company/ateamlimollc">LinkedIn</a></div>
 </div></footer>
 <div class="bar" id="bar"><a class="btn" href="#book">Book a ride</a><a class="btn alt" href="tel:+16147219305">Call</a></div>

@@ -424,9 +424,51 @@ const areas = [
   },
 ];
 
-// Fleet. TODO: replace with your actual vehicles, capacities and photos.
+// Fleet. TODO: confirm seat counts and add photos for the last four vehicles.
 // Drop a photo into public/images/ and set `image: "/images/your-photo.jpg"`.
 const fleet = [
+  {
+    name: "GMC Yukon Denali",
+    seats: "Up to 6 passengers, 6 bags",
+    image: "/images/fleet-denali.webp",
+    features: ["Leather bucket seats", "Rear climate controls", "USB and AC charging", "Bottled water"],
+    bestFor: "Airport transfers, corporate travel, date nights",
+  },
+  {
+    name: "Cadillac Escalade",
+    seats: "Up to 6 passengers, 6 bags",
+    image: "/images/fleet-escalade.webp",
+    features: ["Leather bucket seats", "Rear passenger controls", "Bluetooth", "Bottled water"],
+    bestFor: "Weddings, corporate travel, VIPs",
+  },
+  {
+    name: "Chevrolet Suburban",
+    seats: "Up to 6 passengers, 6 bags",
+    image: "/images/fleet-suburban.webp",
+    features: ["Leather seating and ample legroom", "Rear passenger controls", "USB and AC charging", "Bottled water"],
+    bestFor: "Airport transfers, families, long trips",
+  },
+  {
+    name: "GMC Yukon XL",
+    seats: "Up to 7 passengers, 8 bags",
+    image: "/images/fleet-xl.webp",
+    features: ["Extended legroom", "Leather seating", "Rear passenger controls", "Bottled water"],
+    bestFor: "Groups with luggage, airport transfers",
+  },
+  {
+    name: "Mercedes Sprinter Van",
+    seats: "Up to 13 passengers",
+    image: "/images/fleet-sprinter.webp",
+    features: ["Center aisle and extra headroom", "Flat-screen TV", "Bluetooth and USB charging", "Bottled water with ice and cups"],
+    bestFor: "Corporate groups, wedding guests, nights out",
+  },
+  {
+    name: "Executive Sedan",
+    seats: "Up to 3 passengers",
+    image: "",
+    features: ["Luxury sedan comfort", "Quiet, smooth ride", "Ideal for one to three travelers", "Professional chauffeur"],
+    bestFor: "Airport runs, business meetings, date nights",
+  },
   {
     name: "Stretch Limousine",
     seats: "Up to 10 passengers",
@@ -447,27 +489,6 @@ const fleet = [
     image: "",
     features: ["Room to stand and move", "Party lighting & sound", "Perimeter seating", "Coolers on request"],
     bestFor: "Birthdays, bar crawls, wedding parties, game days",
-  },
-  {
-    name: "Executive Black SUV",
-    seats: "Up to 6 passengers",
-    image: "",
-    features: ["Cadillac Escalade / Chevy Suburban class", "Extra luggage room", "Phone chargers & water", "Tinted privacy glass"],
-    bestFor: "Airport transfers, corporate travel, VIPs",
-  },
-  {
-    name: "Executive Sedan",
-    seats: "Up to 3 passengers",
-    image: "",
-    features: ["Luxury sedan comfort", "Quiet, smooth ride", "Ideal for one to three travelers", "Professional chauffeur"],
-    bestFor: "Airport runs, business meetings, date nights",
-  },
-  {
-    name: "Executive Sprinter Van",
-    seats: "Up to 14 passengers",
-    image: "",
-    features: ["Stand-up headroom", "Captain's chairs", "Luggage space", "Great for groups"],
-    bestFor: "Corporate groups, wedding guests, wine tours",
   },
 ];
 
