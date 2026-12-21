@@ -74,6 +74,14 @@ h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem)}
 .spec .am{color:var(--soft);max-width:56ch}
 .spec .acts{align-items:center}
 
+/* booking */
+.book{background:var(--haze);padding-block:clamp(56px,8vw,104px)}
+.book .intro{margin:14px 0 26px;color:var(--soft);max-width:60ch}
+.book iframe{display:block;width:100%;height:1120px;border:0;border-radius:6px;background:#fff}
+.book .note{margin-top:16px}
+@media(min-width:760px){.book iframe{height:900px}}
+@media(max-width:759px){.book iframe{width:calc(100% + 24px);margin-inline:-12px}}
+
 /* airport */
 .air{background:var(--night);color:#fff;padding-block:clamp(64px,9vw,112px)}
 .air ol{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:34px;counter-reset:s}
@@ -144,7 +152,7 @@ footer strong{color:#fff;font-size:1.3rem}
   <div class="wrap pitch">
     <h1>Black car service in Columbus, at your curb</h1>
     <p>Airport rides, weddings and corporate travel across Central Ohio. Open 24 hours, every day.</p>
-    <div class="acts"><a class="btn" href="https://book.mylimobiz.com/v4/ateamlimo">Book a ride</a><a class="btn alt" href="#fleet">Find your vehicle</a></div>
+    <div class="acts"><a class="btn" href="#book">Book a ride</a><a class="btn alt" href="#fleet">Find your vehicle</a></div>
   </div>
 </header>
 <main>
@@ -162,7 +170,16 @@ footer strong{color:#fff;font-size:1.3rem}
   <div class="wrap spec">
     <div aria-live="polite"><h3 id="vn"></h3><p class="fit" id="vf"></p></div>
     <p class="am" id="va"></p>
-    <div class="acts"><a class="btn" id="vb" href="https://book.mylimobiz.com/v4/ateamlimo">Book a ride</a><a class="btn alt" href="#quote">Get a quote</a></div>
+    <div class="acts"><a class="btn" id="vb" href="#book">Book a ride</a><a class="btn alt" href="#quote">Get a quote</a></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2>Book your ride</h2>
+    <p class="intro" id="bk">Pick your date, route and vehicle here.</p>
+    <iframe id="bkf" src="https://book.mylimobiz.com/v4/ateamlimo" title="A-Team Limo online booking form" loading="lazy" allow="geolocation; payment"></iframe>
+    <p class="note">Form not loading? <a href="https://book.mylimobiz.com/v4/ateamlimo" target="_blank" rel="noopener">Open it in a new tab</a> or call <a href="tel:+16147219305">(614)&nbsp;721-9305</a>.</p>
   </div>
 </section>
 
@@ -174,7 +191,7 @@ footer strong{color:#fff;font-size:1.3rem}
       <li><h3>You get a text</h3><p>Your driver messages you, so you know when to walk out.</p></li>
       <li><h3>Delays don’t cost extra</h3><p>Wait time for a delayed flight is complimentary.</p></li>
     </ol>
-    <a class="btn" href="https://book.mylimobiz.com/v4/ateamlimo">Book an airport ride</a>
+    <a class="btn" href="#book">Book an airport ride</a>
   </div>
 </section>
 
@@ -221,9 +238,9 @@ footer strong{color:#fff;font-size:1.3rem}
 <footer><div class="wrap">
   <div><strong>A-Team Limo LLC</strong><br>947 E Johnstown Rd, Suite 140<br>Gahanna, OH 43230</div>
   <div><a href="tel:+16147219305">(614) 721-9305</a><br><a href="mailto:reservation@ateamlimollc.com">Email reservations</a><br>Open 24 hours</div>
-  <div><a href="https://www.instagram.com/a_teamlimollc">Instagram</a><br><a href="https://www.facebook.com/ATeamLimo">Facebook</a></div>
+  <div><a href="https://www.instagram.com/a_teamlimollc">Instagram</a><br><a href="https://www.facebook.com/ATeamLimo">Facebook</a><br><a href="https://www.linkedin.com/company/ateamlimollc">LinkedIn</a></div>
 </div></footer>
-<div class="bar" id="bar"><a class="btn" href="https://book.mylimobiz.com/v4/ateamlimo">Book a ride</a><a class="btn alt" href="tel:+16147219305">Call</a></div>
+<div class="bar" id="bar"><a class="btn" href="#book">Book a ride</a><a class="btn alt" href="tel:+16147219305">Call</a></div>
 
 <script>
 (()=>{
@@ -380,7 +397,7 @@ function text(){
  const v=F[cur];$('op').textContent=st.p;$('ob').textContent=st.b;
  $('vn').textContent=v.n;
  $('vf').textContent=`Seats up to ${v.pax}`+(v.bags==null?(st.b?'. Call us to confirm space for your bags.':''):`, with room for up to ${v.bags} bags`);
- $('va').textContent=v.am;$('qcar').value=v.n;
+ $('va').textContent=v.am;$('bk').textContent=`Your pick: ${v.n}, ${st.p} passenger${st.p==1?'':'s'}, ${st.b} bag${st.b==1?'':'s'}. Enter the same details in the form.`;$('qcar').value=v.n;
  document.querySelectorAll('.step button').forEach(b=>{const n=st[b.dataset.k]+ +b.dataset.d;b.disabled=n<(b.dataset.k=='p'?1:0)||n>13});
  [...$('picks').children].forEach((b,i)=>{const ok=fits(F[i]);b.setAttribute('aria-pressed',i===cur);b.classList.toggle('no',!ok);b.setAttribute('aria-label',F[i].n+(ok?'':', too small for this trip'))})}
 F.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.n.replace(/^(GMC|Cadillac|Chevrolet|Mercedes) /,'');
@@ -401,7 +418,8 @@ $('qf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),g=k=>(d.g
 hero(true);stageBase();cur=0;text();
 let seen=false;
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=true;o.disconnect();show(0,true)}},{threshold:.35}).observe(fs);
-new IntersectionObserver(e=>$('bar').classList.toggle('on',!e[0].isIntersecting)).observe(document.querySelector('.pitch .acts'));
+const hide=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));$('bar').classList.toggle('on',!hide.size)});
+[document.querySelector('.pitch .acts'),$('bkf')].forEach(n=>io.observe(n));
 let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{hero(false);car=null;stageBase();if(seen)show(cur,false)},150)});
 })();
 </script>
