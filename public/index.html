@@ -74,6 +74,13 @@ h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem)}
 .spec .am{color:var(--soft);max-width:56ch}
 .spec .acts{align-items:center}
 
+.pics img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:6px;background:var(--haze)}
+.info{display:grid;gap:18px;align-content:start}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;border-radius:6px;min-height:44px}
+.thumbs button[aria-pressed=true] img{box-shadow:0 0 0 2px var(--chalk),0 0 0 5px var(--red)}
+.thumbs img{height:100%;min-height:44px}
+
 /* booking */
 .book{background:var(--haze);padding-block:clamp(56px,8vw,104px)}
 .book .intro{margin:14px 0 26px;color:var(--soft);max-width:60ch}
@@ -127,7 +134,7 @@ footer strong{color:#fff;font-size:1.3rem}
 @media(min-width:760px){
  .bar{display:none}footer{padding-bottom:56px}footer .wrap{grid-template-columns:2fr 1fr 1fr}
  .pitch{padding-top:clamp(12px,3vh,48px);padding-bottom:300px}.step>span{min-width:0}
- .spec{grid-template-columns:1fr 1.2fr auto;align-items:start}
+ .spec{grid-template-columns:1.35fr 1fr;align-items:center}
  .air ol{grid-template-columns:repeat(3,1fr);gap:40px}.air li{padding:58px 0 0}
  .air li:not(:last-child)::after{left:50px;right:-28px;top:17px;bottom:auto;border-left:0;border-top:2px dashed #7384a6}
  .svc dl{grid-template-columns:1fr 1fr}.quote .grid{grid-template-columns:1fr 1.25fr}
@@ -168,9 +175,12 @@ footer strong{color:#fff;font-size:1.3rem}
   </div>
   <div class="stage"><svg id="fleetScene" role="img" aria-label="Side view of the chosen vehicle with your group on board"></svg></div>
   <div class="wrap spec">
+    <div class="pics"><img id="vi" src="/images/fleet-denali.webp" alt="GMC Yukon Denali" width="1160" height="725"><div class="thumbs" id="thumbs" role="group" aria-label="Vehicle photos"></div></div>
+    <div class="info">
     <div aria-live="polite"><h3 id="vn"></h3><p class="fit" id="vf"></p></div>
     <p class="am" id="va"></p>
     <div class="acts"><a class="btn" id="vb" href="#book">Book a ride</a><a class="btn alt" href="#quote">Get a quote</a></div>
+    </div>
   </div>
 </section>
 
@@ -397,11 +407,12 @@ function text(){
  const v=F[cur];$('op').textContent=st.p;$('ob').textContent=st.b;
  $('vn').textContent=v.n;
  $('vf').textContent=`Seats up to ${v.pax}`+(v.bags==null?(st.b?'. Call us to confirm space for your bags.':''):`, with room for up to ${v.bags} bags`);
- $('va').textContent=v.am;$('bk').textContent=`Your pick: ${v.n}, ${st.p} passenger${st.p==1?'':'s'}, ${st.b} bag${st.b==1?'':'s'}. Enter the same details in the form.`;$('qcar').value=v.n;
+ $('va').textContent=v.am;if($('vi').alt!==v.n||!$('vi').src.includes('-'+v.id+'.')){$('vi').src=`/images/fleet-${v.id}.webp`;$('vi').alt=v.n}[...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));$('bk').textContent=`Your pick: ${v.n}, ${st.p} passenger${st.p==1?'':'s'}, ${st.b} bag${st.b==1?'':'s'}. Enter the same details in the form.`;$('qcar').value=v.n;
  document.querySelectorAll('.step button').forEach(b=>{const n=st[b.dataset.k]+ +b.dataset.d;b.disabled=n<(b.dataset.k=='p'?1:0)||n>13});
  [...$('picks').children].forEach((b,i)=>{const ok=fits(F[i]);b.setAttribute('aria-pressed',i===cur);b.classList.toggle('no',!ok);b.setAttribute('aria-label',F[i].n+(ok?'':', too small for this trip'))})}
 F.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.n.replace(/^(GMC|Cadillac|Chevrolet|Mercedes) /,'');
  b.onclick=()=>{if(!fits(v)){st.p=Math.min(st.p,v.pax);if(v.bags!=null)st.b=Math.min(st.b,v.bags)}show(i,true)};$('picks').append(b);
+ const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','Show the '+v.n);t.innerHTML=`<img src="/images/fleet-${v.id}-sm.webp" alt="" width="360" height="225" loading="lazy">`;t.onclick=()=>b.onclick();$('thumbs').append(t);
  $('qcar').add(new Option(v.n))});
 document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{st[b.dataset.k]+=+b.dataset.d;
  const i=fits(F[cur])&&!(F[cur].van&&F.some(v=>!v.van&&fits(v)))?cur:F.findIndex(fits);show(i,true)});
