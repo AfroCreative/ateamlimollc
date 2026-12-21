@@ -215,7 +215,7 @@ ${ga}
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)} home">
-      <img class="logo" src="/images/logo-header.webp" alt="" width="877" height="126">
+      <img class="logo" src="/images/logo-header.webp" alt="" width="720" height="274">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -233,7 +233,7 @@ ${ctaBand()}
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand" href="/"><img class="logo" src="/images/logo-header.webp" alt="A Team Limo" width="877" height="126"></a>
+      <a class="brand" href="/"><img class="logo" src="/images/logo-header.webp" alt="A Team Limo" width="720" height="274"></a>
       <p class="footer-about">Luxury limousine and chauffeured car service for Columbus and Central Ohio. Weddings, prom, airport transfers, corporate travel and nights out, 24/7.</p>
       <address class="nap">
         <strong>${esc(site.name)}</strong><br>
