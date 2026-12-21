@@ -199,7 +199,7 @@ ${site.googleSiteVerification ? `<meta name="google-site-verification" content="
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${abs("/images/og-image.png")}">
 <meta name="theme-color" content="#0b0b0f">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -215,8 +215,7 @@ ${ga}
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)} home">
-      <span class="brand-mark" aria-hidden="true">A</span>
-      <span class="brand-text"><strong>A Team Limo</strong><small>Columbus, Ohio</small></span>
+      <img class="logo" src="/images/logo-header.webp" alt="" width="877" height="126">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -234,7 +233,7 @@ ${ctaBand()}
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-text"><strong>A Team Limo</strong><small>Columbus, Ohio</small></span></a>
+      <a class="brand" href="/"><img class="logo" src="/images/logo-header.webp" alt="A Team Limo" width="877" height="126"></a>
       <p class="footer-about">Luxury limousine and chauffeured car service for Columbus and Central Ohio. Weddings, prom, airport transfers, corporate travel and nights out, 24/7.</p>
       <address class="nap">
         <strong>${esc(site.name)}</strong><br>
