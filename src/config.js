@@ -15,22 +15,21 @@ module.exports = {
   // TODO: your real domain, no trailing slash. Used for canonical URLs + sitemap.
   url: "https://www.ateamlimollc.com",
 
-  // TODO: real phone number. `phoneE164` is the same number in +1XXXXXXXXXX form.
-  phone: "(614) 555-0142",
-  phoneE164: "+16145550142",
+  // `phoneE164` is the same number in +1XXXXXXXXXX form.
+  phone: "(614) 721-9305",
+  phoneE164: "+16147219305",
 
-  // TODO: real email address.
-  email: "info@ateamlimollc.com",
+  email: "reservation@ateamlimollc.com",
 
   // If you have a public street address, fill in `street` and `postalCode`.
   // If you run as a service-area business (no storefront), leave `street` blank
   // and only city/region will be published, matching a Google Business Profile
   // with a hidden address.
   address: {
-    street: "",
-    city: "Columbus",
+    street: "947 E Johnstown Rd, Suite 140",
+    city: "Gahanna",
     region: "OH",
-    postalCode: "",
+    postalCode: "43230",
     country: "US",
   },
 
@@ -40,7 +39,7 @@ module.exports = {
   // Opening hours. Limo companies that answer 24/7 should say so.
   open24x7: true,
 
-  foundingYear: "", // e.g. "2019"
+  foundingYear: "2016", // e.g. "2019"
   priceRange: "$$",
 
   // Links to your profiles. These go into schema.org `sameAs`, which helps
@@ -48,8 +47,8 @@ module.exports = {
   // Leave blank to omit.
   social: {
     google: "", // your Google Business Profile / Maps share link
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/ATeamLimo",
+    instagram: "https://www.instagram.com/a_teamlimollc",
     yelp: "",
     tiktok: "",
   },

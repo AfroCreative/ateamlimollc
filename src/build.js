@@ -356,120 +356,9 @@ function quoteForm(compact = false) {
 const pages = [];
 const page = (p) => pages.push(p);
 
-// Home
-page({
-  path: "/",
-  title: "Limo Service Columbus, OH | A Team Limo | Weddings, Prom, CMH",
-  description:
-    "A Team Limo LLC is a top-rated limo service in Columbus, Ohio. Luxury limousines, party buses & SUVs for weddings, prom, CMH airport transfers, corporate travel & nights out. 24/7. Free quote.",
-  schema: [faqSchema(generalFaqs.slice(0, 5))],
-  body: `
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow">Columbus, Ohio &bull; Available 24/7</p>
-      <h1>Columbus Limo Service<br><span>Arrive Like the A Team.</span></h1>
-      <p class="lead">Luxury limousines, party buses and executive SUVs for weddings, prom, airport transfers, corporate travel and unforgettable nights out across Columbus and Central Ohio.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="/contact/">Get a Free Quote</a>
-        <a class="btn btn-outline" href="${tel}">${icon("phone")} Call ${esc(site.phone)}</a>
-      </div>
-      <ul class="trust">
-        <li>${icon("check")} Licensed &amp; insured</li>
-        <li>${icon("check")} Professional chauffeurs</li>
-        <li>${icon("check")} No hidden fees</li>
-      </ul>
-    </div>
-    <div class="hero-form">
-      <h2>Get a Quick Quote</h2>
-      ${quoteForm(true)}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Our Services</p>
-      <h2>Limousine &amp; Car Service for Every Occasion</h2>
-      <p>From the biggest day of your life to a 5 a.m. flight out of CMH, A Team Limo delivers a first-class ride.</p>
-    </div>
-    ${serviceCards()}
-  </div>
-</section>
-
-<section class="section section-dark">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Why A Team Limo</p>
-      <h2>The Columbus Limo Company People Recommend</h2>
-    </div>
-    ${whyUs}
-  </div>
-</section>
-
-<section class="section">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">About Us</p>
-      <h2>Your Local Columbus Limo Service</h2>
-      <p>${esc(site.name)} is a locally owned and operated limousine and chauffeured transportation company based in Columbus, Ohio. We know Central Ohio, from game-day traffic around Ohio Stadium to the quickest route to John Glenn Columbus International Airport, and we treat every ride like a VIP event.</p>
-      <p>Whether you need a <a href="/services/wedding-limo/">wedding limo</a>, a <a href="/services/prom-limo/">prom limo</a>, <a href="/services/airport-transportation/">airport car service to CMH</a>, <a href="/services/corporate-transportation/">corporate transportation</a> or a <a href="/services/party-bus/">party bus</a> for a night out, our team is ready 24 hours a day.</p>
-      <a class="btn btn-dark" href="/about/">More About Us</a>
-    </div>
-    <div class="stat-grid">
-      <div class="stat"><strong>24/7</strong><span>Reservations &amp; service</span></div>
-      <div class="stat"><strong>${areas.length}+</strong><span>Central Ohio cities served</span></div>
-      <div class="stat"><strong>${fleet.length}</strong><span>Vehicle classes</span></div>
-      <div class="stat"><strong>100%</strong><span>Licensed &amp; insured</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-muted">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">The Fleet</p>
-      <h2>Luxury Vehicles for Groups of Any Size</h2>
-    </div>
-    <div class="fleet-grid">
-      ${fleet
-        .slice(0, 3)
-        .map(
-          (v) => `<article class="vehicle">
-        ${v.image ? `<img src="${esc(v.image)}" alt="${esc(v.name)} limo rental in Columbus, Ohio" loading="lazy" width="600" height="400">` : vehiclePlaceholder(v.name)}
-        <div class="vehicle-body"><h3>${esc(v.name)}</h3><p class="seats">${esc(v.seats)}</p><p>${esc(v.bestFor)}</p></div>
-      </article>`
-        )
-        .join("")}
-    </div>
-    <p class="center"><a class="btn btn-dark" href="/fleet/">View the Full Fleet</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Service Areas</p>
-      <h2>Limo Service Throughout Columbus &amp; Central Ohio</h2>
-      <p>Based in Columbus, we pick up across Franklin, Delaware, Licking, Fairfield and Union counties.</p>
-    </div>
-    ${areaChips()}
-  </div>
-</section>
-
-<section class="section section-muted">
-  <div class="container narrow">
-    <div class="section-head">
-      <p class="eyebrow">FAQ</p>
-      <h2>Columbus Limo Service: Frequently Asked Questions</h2>
-    </div>
-    ${faqList(generalFaqs.slice(0, 5))}
-    <p class="center"><a href="/faq/">See all FAQs &rarr;</a></p>
-  </div>
-</section>`,
-});
+// Home. A self-contained animated page: edit src/home.html directly.
+// It does not read config.js, so change contact details in both places.
+page({ path: "/", file: "home.html" });
 
 // Services index
 page({
@@ -691,7 +580,8 @@ page({
 // ── write pages ──────────────────────────────────────────────────────────────
 
 for (const p of pages) {
-  write(path.join(p.path, "index.html"), layout(p));
+  const html = p.file ? fs.readFileSync(path.join(__dirname, p.file), "utf8") : layout(p);
+  write(path.join(p.path, "index.html"), html);
 }
 
 write(

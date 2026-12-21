@@ -9,8 +9,9 @@ A fast, mobile-first, SEO-optimized website for **A Team Limo LLC**, a limo serv
 
 1. **Business details** (phone, email, domain, address, social links, form endpoint): edit `src/config.js`.
 2. **Text for services, cities, fleet and FAQs**: edit `src/content.js`.
-3. **Design**: `public/css/styles.css`.
-4. Rebuild the pages:
+3. **Homepage**: edit `src/home.html` (self-contained, including its own contact details and fleet).
+4. **Design of the other pages**: `public/css/styles.css`.
+5. Rebuild the pages:
 
    ```bash
    npm run build      # regenerates every page in public/
@@ -48,7 +49,7 @@ By default the form opens the visitor's email app, pre-filled. To receive submis
 
 No website alone can guarantee the #1 spot. For "limo service Columbus" searches, Google mostly shows the **map pack** (the top 3 businesses on the map), which is driven by your **Google Business Profile**. This site is built to support that, but you need to do these steps too:
 
-1. **Replace the placeholders** in `src/config.js`: real phone, email and domain (the phone `(614) 555-0142` is a placeholder). Update the fleet in `src/content.js` to match your actual vehicles. Rebuild.
+1. **Update the fleet in `src/content.js`** to match your actual vehicles. Rebuild.
 2. **Google Business Profile** (most important): create or claim it at business.google.com.
    - Category: **Limousine service**. Secondary categories: *Airport shuttle service*, *Party bus service*, *Chauffeur service*.
    - Use the **exact same** name, phone and website as this site. Add your service areas (the cities above), hours, and lots of photos of your vehicles.
